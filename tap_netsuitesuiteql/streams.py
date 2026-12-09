@@ -142,6 +142,8 @@ class EndusersStream(NetsuiteSuiteQLStream):
         C.custentity_prq_reseller as is_reseller, 
         AO.email as salesrep_email, 
         CSM.email as csm_email,
+        C.custentity_ns_customers_data_source as external_source,
+        C.externalId as external_id,
         to_char(coalesce(C.lastModifiedDate, C.dateCreated), 'YYYY-MM-DD HH24:MI:SS') as last_modified_date
 
         FROM customer C  
@@ -182,6 +184,8 @@ class EndusersStream(NetsuiteSuiteQLStream):
         th.Property("salesrep_email", th.StringType),
         th.Property("csm_email", th.StringType),
         th.Property("last_modified_date", th.DateTimeType),
+        th.Property("external_source", th.StringType),
+        th.Property("external_id", th.StringType),
 
     ).to_dict()
 
@@ -367,6 +371,8 @@ class SalesOrdersStream(NetsuiteSuiteQLStream):
         TBT.name as billing_terms,
         T.custbody_sv_active_line_ids as active_lines,
         T.custbody_stc_amount_after_discount as sub_total,
+        T.externalId as external_id,
+        T.custbody_lum_external_source as external_source,
 
         to_char(coalesce(TL.lineLastModifiedDate, TL.lineCreatedDate), 'YYYY-MM-DD HH24:MI:SS') as line_last_modified_date,
         to_char(GREATEST(
@@ -501,7 +507,9 @@ class SalesOrdersStream(NetsuiteSuiteQLStream):
         th.Property("active_lines", th.StringType),
         th.Property("sub_total", th.NumberType),
         th.Property("line_last_modified_date", th.DateTimeType),
-        th.Property("last_modified_date", th.DateTimeType)
+        th.Property("last_modified_date", th.DateTimeType),
+        th.Property("external_id", th.StringType),
+        th.Property("external_source", th.StringType)
 
     ).to_dict()
 
